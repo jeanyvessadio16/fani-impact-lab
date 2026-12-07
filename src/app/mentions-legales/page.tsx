@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function MentionsLegalesPage() {
   return (
-    <main id="main-content" className="relative flex-1 bg-white pt-32 pb-24 px-6 md:px-12 max-w-4xl mx-auto text-stone-900">
-      <h1 className="text-3xl sm:text-4xl font-extrabold text-[#061224] tracking-tight mb-8">
+    <main id="main-content" className="relative flex-1 bg-background pt-32 pb-24 px-6 md:px-12 max-w-4xl mx-auto text-foreground">
+      <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-8">
         Mentions Légales
       </h1>
 

@@ -6,9 +6,10 @@ import { useSearchParams } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Send, CheckCircle2, AlertCircle, Loader2, ChevronDown } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { FadeIn } from "@/components/ui/animated";
 import { contactSchema, TYPE_BESOIN_OPTIONS, resolveNeedType, type ContactFormData } from "@/validations/contact";
 
@@ -141,28 +142,27 @@ export default function ContactForm() {
 
     return (
         <FadeIn direction="up" className="w-full">
-            <Card className="w-full border-stone-200 bg-white shadow-xl rounded-2xl text-stone-950 p-4 sm:p-6">
-                <CardHeader className="gap-2 pb-4">
-                    <CardTitle className="text-2xl sm:text-3xl font-extrabold text-[#061224] tracking-tight">
+            <Card className="w-full shadow-xl p-2 sm:p-4">
+                <CardHeader className="gap-2">
+                    <CardTitle className="text-2xl sm:text-3xl text-brand-navy">
                         Construisons le prochain impact.
                     </CardTitle>
-                    <CardDescription className="text-stone-700 text-sm font-medium leading-relaxed">
+                    <CardDescription className="text-stone-700 font-medium">
                         Vous avez un projet, une problématique stratégique ou une initiative à développer ? Échangeons sur la manière dont FIL peut vous accompagner.
                     </CardDescription>
-                    <p className="text-xs text-stone-600 pt-1">
-                        Les champs marqués d&apos;un <span className="text-amber-700 font-bold">*</span> sont obligatoires.
+                    <p className="text-xs text-muted-foreground pt-1">
+                        Les champs marqués d&apos;un <span className="text-brand-gold-text font-bold">*</span> sont obligatoires.
                     </p>
                 </CardHeader>
 
                 <CardContent>
-                    {/* Statut */}
                     {submissionStatus === "success" && (
                         <div
                             role="status"
                             aria-live="polite"
                             className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3 text-sm font-medium animate-in fade-in duration-300"
                         >
-                            <CheckCircle2 className="size-5 text-emerald-700 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="size-5 text-success shrink-0 mt-0.5" />
                             <div>
                                 <p className="font-bold text-emerald-950">Demande envoyée avec succès</p>
                                 <p className="mt-0.5">{statusMessage}</p>
@@ -175,7 +175,7 @@ export default function ContactForm() {
                             role="alert"
                             className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3 text-sm font-medium animate-in fade-in duration-300"
                         >
-                            <AlertCircle className="size-5 text-red-600 shrink-0 mt-0.5" />
+                            <AlertCircle className="size-5 text-destructive shrink-0 mt-0.5" />
                             <div>
                                 <p className="font-bold text-red-950">Attention</p>
                                 <p className="mt-0.5">{statusMessage}</p>
@@ -184,7 +184,6 @@ export default function ContactForm() {
                     )}
 
                     <form ref={formRef} onSubmit={onSubmit} className="py-2 flex flex-col gap-5" noValidate>
-                        {/* Honeypot anti-spam */}
                         <input
                             type="checkbox"
                             name="botcheck"
@@ -198,8 +197,8 @@ export default function ContactForm() {
                         {/* Nom & Prénom */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="lastname" className="text-stone-900 font-bold text-sm">
-                                    Nom <span className="text-amber-700" aria-hidden="true">*</span>
+                                <Label htmlFor="lastname">
+                                    Nom <span className="text-brand-gold-text" aria-hidden="true">*</span>
                                 </Label>
                                 <Input
                                     id="lastname"
@@ -212,20 +211,15 @@ export default function ContactForm() {
                                     placeholder="Votre nom"
                                     aria-invalid={!!errors.lastname}
                                     aria-describedby={errors.lastname ? "lastname-error" : undefined}
-                                    className={`bg-white text-stone-950 placeholder:text-stone-500 font-medium h-11 transition-colors ${
-                                        errors.lastname
-                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/20"
-                                            : "border-stone-300 focus-visible:border-blue-900 focus-visible:ring-2 focus-visible:ring-blue-900/20"
-                                    }`}
                                 />
                                 {errors.lastname && (
-                                    <p id="lastname-error" className="text-xs text-red-700 font-semibold">{errors.lastname}</p>
+                                    <p id="lastname-error" className="text-xs text-destructive font-semibold">{errors.lastname}</p>
                                 )}
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="firstname" className="text-stone-900 font-bold text-sm">
-                                    Prénom <span className="text-amber-700" aria-hidden="true">*</span>
+                                <Label htmlFor="firstname">
+                                    Prénom <span className="text-brand-gold-text" aria-hidden="true">*</span>
                                 </Label>
                                 <Input
                                     id="firstname"
@@ -238,14 +232,9 @@ export default function ContactForm() {
                                     placeholder="Votre prénom"
                                     aria-invalid={!!errors.firstname}
                                     aria-describedby={errors.firstname ? "firstname-error" : undefined}
-                                    className={`bg-white text-stone-950 placeholder:text-stone-500 font-medium h-11 transition-colors ${
-                                        errors.firstname
-                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/20"
-                                            : "border-stone-300 focus-visible:border-blue-900 focus-visible:ring-2 focus-visible:ring-blue-900/20"
-                                    }`}
                                 />
                                 {errors.firstname && (
-                                    <p id="firstname-error" className="text-xs text-red-700 font-semibold">{errors.firstname}</p>
+                                    <p id="firstname-error" className="text-xs text-destructive font-semibold">{errors.firstname}</p>
                                 )}
                             </div>
                         </div>
@@ -253,8 +242,8 @@ export default function ContactForm() {
                         {/* Organisation & Fonction (facultatifs) */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="organisation" className="text-stone-900 font-bold text-sm">
-                                    Organisation <span className="text-xs font-normal text-stone-600">(facultatif)</span>
+                                <Label htmlFor="organisation">
+                                    Organisation <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
                                 </Label>
                                 <Input
                                     id="organisation"
@@ -266,20 +255,15 @@ export default function ContactForm() {
                                     placeholder="Nom de votre entreprise / institution"
                                     aria-invalid={!!errors.organisation}
                                     aria-describedby={errors.organisation ? "organisation-error" : undefined}
-                                    className={`bg-white text-stone-950 placeholder:text-stone-500 font-medium h-11 transition-colors ${
-                                        errors.organisation
-                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/20"
-                                            : "border-stone-300 focus-visible:border-blue-900 focus-visible:ring-2 focus-visible:ring-blue-900/20"
-                                    }`}
                                 />
                                 {errors.organisation && (
-                                    <p id="organisation-error" className="text-xs text-red-700 font-semibold">{errors.organisation}</p>
+                                    <p id="organisation-error" className="text-xs text-destructive font-semibold">{errors.organisation}</p>
                                 )}
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="fonction" className="text-stone-900 font-bold text-sm">
-                                    Fonction <span className="text-xs font-normal text-stone-600">(facultatif)</span>
+                                <Label htmlFor="fonction">
+                                    Fonction <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
                                 </Label>
                                 <Input
                                     id="fonction"
@@ -291,14 +275,9 @@ export default function ContactForm() {
                                     placeholder="Ex: Fondateur, Directeur, Responsable..."
                                     aria-invalid={!!errors.fonction}
                                     aria-describedby={errors.fonction ? "fonction-error" : undefined}
-                                    className={`bg-white text-stone-950 placeholder:text-stone-500 font-medium h-11 transition-colors ${
-                                        errors.fonction
-                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/20"
-                                            : "border-stone-300 focus-visible:border-blue-900 focus-visible:ring-2 focus-visible:ring-blue-900/20"
-                                    }`}
                                 />
                                 {errors.fonction && (
-                                    <p id="fonction-error" className="text-xs text-red-700 font-semibold">{errors.fonction}</p>
+                                    <p id="fonction-error" className="text-xs text-destructive font-semibold">{errors.fonction}</p>
                                 )}
                             </div>
                         </div>
@@ -306,8 +285,8 @@ export default function ContactForm() {
                         {/* Email & Téléphone */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="email" className="text-stone-900 font-bold text-sm">
-                                    Email professionnel <span className="text-amber-700" aria-hidden="true">*</span>
+                                <Label htmlFor="email">
+                                    Email professionnel <span className="text-brand-gold-text" aria-hidden="true">*</span>
                                 </Label>
                                 <Input
                                     id="email"
@@ -320,20 +299,15 @@ export default function ContactForm() {
                                     placeholder="exemple@organisation.com"
                                     aria-invalid={!!errors.email}
                                     aria-describedby={errors.email ? "email-error" : undefined}
-                                    className={`bg-white text-stone-950 placeholder:text-stone-500 font-medium h-11 transition-colors ${
-                                        errors.email
-                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/20"
-                                            : "border-stone-300 focus-visible:border-blue-900 focus-visible:ring-2 focus-visible:ring-blue-900/20"
-                                    }`}
                                 />
                                 {errors.email && (
-                                    <p id="email-error" className="text-xs text-red-700 font-semibold">{errors.email}</p>
+                                    <p id="email-error" className="text-xs text-destructive font-semibold">{errors.email}</p>
                                 )}
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="phone" className="text-stone-900 font-bold text-sm">
-                                    Téléphone / WhatsApp <span className="text-xs font-normal text-stone-600">(facultatif)</span>
+                                <Label htmlFor="phone">
+                                    Téléphone / WhatsApp <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
                                 </Label>
                                 <Input
                                     id="phone"
@@ -345,57 +319,41 @@ export default function ContactForm() {
                                     placeholder="+221 78 603 20 20"
                                     aria-invalid={!!errors.phone}
                                     aria-describedby={errors.phone ? "phone-error" : undefined}
-                                    className={`bg-white text-stone-950 placeholder:text-stone-500 font-medium h-11 transition-colors ${
-                                        errors.phone
-                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/20"
-                                            : "border-stone-300 focus-visible:border-blue-900 focus-visible:ring-2 focus-visible:ring-blue-900/20"
-                                    }`}
                                 />
                                 {errors.phone && (
-                                    <p id="phone-error" className="text-xs text-red-700 font-semibold">{errors.phone}</p>
+                                    <p id="phone-error" className="text-xs text-destructive font-semibold">{errors.phone}</p>
                                 )}
                             </div>
                         </div>
 
                         {/* Type de besoin */}
                         <div className="flex flex-col gap-1.5">
-                            <Label htmlFor="typeBesoin" className="text-stone-900 font-bold text-sm">
-                                Type de besoin principal <span className="text-amber-700" aria-hidden="true">*</span>
+                            <Label htmlFor="typeBesoin">
+                                Type de besoin principal <span className="text-brand-gold-text" aria-hidden="true">*</span>
                             </Label>
-                            <div className="relative">
-                                <select
-                                    id="typeBesoin"
-                                    name="typeBesoin"
-                                    value={values.typeBesoin}
-                                    onChange={handleChange}
-                                    aria-invalid={!!errors.typeBesoin}
-                                    aria-describedby={errors.typeBesoin ? "typeBesoin-error" : undefined}
-                                    className={`w-full appearance-none bg-white text-stone-950 font-medium h-11 pl-3.5 pr-10 rounded-xl border transition-colors cursor-pointer focus-visible:outline-none ${
-                                        errors.typeBesoin
-                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-2 focus-visible:ring-red-500/20"
-                                            : "border-stone-300 focus-visible:border-blue-900 focus-visible:ring-2 focus-visible:ring-blue-900/20"
-                                    }`}
-                                >
-                                    {TYPE_BESOIN_OPTIONS.map((option) => (
-                                        <option key={option} value={option}>
-                                            {option}
-                                        </option>
-                                    ))}
-                                </select>
-                                <ChevronDown
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 size-4 text-stone-600"
-                                />
-                            </div>
+                            <Select
+                                id="typeBesoin"
+                                name="typeBesoin"
+                                value={values.typeBesoin}
+                                onChange={handleChange}
+                                aria-invalid={!!errors.typeBesoin}
+                                aria-describedby={errors.typeBesoin ? "typeBesoin-error" : undefined}
+                            >
+                                {TYPE_BESOIN_OPTIONS.map((option) => (
+                                    <option key={option} value={option}>
+                                        {option}
+                                    </option>
+                                ))}
+                            </Select>
                             {errors.typeBesoin && (
-                                <p id="typeBesoin-error" className="text-xs text-red-700 font-semibold">{errors.typeBesoin}</p>
+                                <p id="typeBesoin-error" className="text-xs text-destructive font-semibold">{errors.typeBesoin}</p>
                             )}
                         </div>
 
                         {/* Message */}
                         <div className="flex flex-col gap-1.5">
-                            <Label htmlFor="message" className="text-stone-900 font-bold text-sm">
-                                Précisions sur votre projet ou besoin <span className="text-amber-700" aria-hidden="true">*</span>
+                            <Label htmlFor="message">
+                                Précisions sur votre projet ou besoin <span className="text-brand-gold-text" aria-hidden="true">*</span>
                             </Label>
                             <Textarea
                                 id="message"
@@ -407,22 +365,17 @@ export default function ContactForm() {
                                 rows={4}
                                 aria-invalid={!!errors.message}
                                 aria-describedby={errors.message ? "message-error message-counter" : "message-counter"}
-                                className={`bg-white text-stone-950 placeholder:text-stone-500 font-medium transition-colors ${
-                                    errors.message
-                                        ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/20"
-                                        : "border-stone-300 focus-visible:border-blue-900 focus-visible:ring-2 focus-visible:ring-blue-900/20"
-                                }`}
                             />
                             <div className="flex items-start justify-between gap-3">
                                 {errors.message ? (
-                                    <p id="message-error" className="text-xs text-red-700 font-semibold">{errors.message}</p>
+                                    <p id="message-error" className="text-xs text-destructive font-semibold">{errors.message}</p>
                                 ) : (
                                     <span />
                                 )}
                                 <span
                                     id="message-counter"
                                     className={`text-xs tabular-nums shrink-0 ${
-                                        values.message.length > 1000 ? "text-red-700 font-semibold" : "text-stone-600"
+                                        values.message.length > 1000 ? "text-destructive font-semibold" : "text-muted-foreground"
                                     }`}
                                 >
                                     {values.message.length} / 1000
@@ -434,29 +387,29 @@ export default function ContactForm() {
                         <CardFooter className="px-0 pt-3 pb-0 bg-transparent border-none flex flex-col gap-3">
                             <Button
                                 type="submit"
-                                variant="navy"
-                                size="xl"
+                                variant="primary"
+                                size="lg"
                                 disabled={submissionStatus === "loading"}
-                                className="w-full min-h-[48px] text-base py-3.5 shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                                className="w-full"
                             >
                                 {submissionStatus === "loading" ? (
                                     <>
-                                        <Loader2 className="size-4 text-amber-400 animate-spin" />
+                                        <Loader2 className="size-4 text-brand-gold animate-spin" />
                                         Envoi en cours...
                                     </>
                                 ) : (
                                     <>
-                                        <Send className="size-4 text-amber-400" />
+                                        <Send className="size-4 text-brand-gold" />
                                         Envoyer ma demande
                                     </>
                                 )}
                             </Button>
 
-                            <p className="text-xs text-stone-600 text-center leading-relaxed">
+                            <p className="text-xs text-muted-foreground text-center leading-relaxed">
                                 Vos données sont utilisées uniquement pour répondre à votre demande.{" "}
                                 <Link
                                     href="/politique-de-confidentialite"
-                                    className="text-blue-900 font-semibold underline underline-offset-2 hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 rounded"
+                                    className="text-brand-blue font-semibold underline underline-offset-2 hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
                                 >
                                     Politique de confidentialité
                                 </Link>

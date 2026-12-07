@@ -1,6 +1,7 @@
 import React from "react";
 import { WHY_CHOOSE_US, type WhyChooseUsData } from "@/data/about";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/animated";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { StaggerContainer, StaggerItem } from "@/components/ui/animated";
 
 interface WhyChooseUsSectionProps {
   data?: WhyChooseUsData;
@@ -12,53 +13,48 @@ export default function WhyChooseUsSection({
   className = "",
 }: WhyChooseUsSectionProps) {
   return (
-    <section
+    <Section
       id="pourquoi-fil"
-      className={`scroll-mt-24 relative py-20 bg-stone-50/80 border-b border-stone-200 overflow-hidden ${className}`}
+      tone="surface"
+      spacing="compact"
+      className={className}
+      containerClassName="flex flex-col gap-12"
     >
-      <div className="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto flex flex-col gap-12">
-        {/* En-tête de section */}
-        <FadeIn direction="up" className="flex flex-col gap-3.5 max-w-3xl">
-          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-950 text-xs font-bold tracking-widest uppercase w-fit">
-            <span>{data.badge}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-stone-950 leading-tight">
+      <SectionHeader
+        badge={data.badge}
+        title={
+          <>
             {data.title}{" "}
-            <span className="text-blue-900">
-              {data.titleGradient}
-            </span>
-          </h2>
-          <p className="text-base sm:text-lg text-stone-800 leading-relaxed font-medium">
-            {data.subtitle}
-          </p>
-        </FadeIn>
+            <span className="text-brand-blue">{data.titleGradient}</span>
+          </>
+        }
+        subtitle={data.subtitle}
+      />
 
-        {/* Grille des 4 piliers différenciateurs */}
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {data.items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <StaggerItem key={item.id}>
-                <div className="flex flex-col p-6 rounded-2xl border border-stone-200 bg-white shadow-2xs transition-colors duration-200 hover:border-stone-300 h-full">
-                  <div className="inline-flex items-center justify-center size-12 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 mb-4 shrink-0">
-                    <Icon className="size-6" />
-                  </div>
-
-                  <h3 className="text-lg font-extrabold text-stone-950 tracking-tight leading-snug mb-2">
-                    {item.title}
-                  </h3>
-                  <div className="h-0.5 w-8 rounded-full bg-amber-500 mb-3" />
-
-                  <p className="text-sm text-stone-700 leading-relaxed font-normal flex-1">
-                    {item.description}
-                  </p>
+      <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {data.items.map((item) => {
+          const Icon = item.icon;
+          return (
+            <StaggerItem key={item.id}>
+              <div className="flex flex-col p-6 rounded-2xl border border-border bg-background shadow-2xs transition-colors duration-200 hover:border-stone-300 h-full">
+                <div className="inline-flex items-center justify-center size-12 rounded-xl bg-brand-blue-soft border border-blue-200 text-brand-blue mb-4 shrink-0">
+                  <Icon className="size-6" />
                 </div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
-      </div>
-    </section>
+
+                <h3 className="text-lg font-extrabold text-foreground tracking-tight leading-snug mb-2">
+                  {item.title}
+                </h3>
+                <div className="h-0.5 w-8 rounded-full bg-amber-500 mb-3" />
+
+                <p className="text-sm text-stone-700 leading-relaxed font-normal flex-1">
+                  {item.description}
+                </p>
+              </div>
+            </StaggerItem>
+          );
+        })}
+      </StaggerContainer>
+    </Section>
   );
 }
 

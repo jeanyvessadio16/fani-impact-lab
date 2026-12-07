@@ -7,6 +7,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS } from "@/data/navigation";
 import { SocialIcon } from "@/components/ui/SocialIcons";
+import { buttonVariants } from "@/components/ui/button";
 
 const PRIMARY_NAV_LINKS = NAV_LINKS.filter((link) => link.href !== "/contact");
 
@@ -85,16 +86,16 @@ export default function HeaderNavbar() {
     return (
         <>
             <header
-                className={`fixed top-0 left-0 right-0 w-full z-40 bg-white transition-all duration-300 ${scrolled
-                    ? "border-b border-stone-200 shadow-xs py-2.5 px-6 md:px-12"
-                    : "border-b border-stone-200/80 py-3 px-6 md:px-12"
+                className={`fixed top-0 left-0 right-0 w-full z-40 bg-background transition-all duration-300 ${scrolled
+                    ? "border-b border-border shadow-xs py-2.5 px-6 md:px-12"
+                    : "border-b border-border/80 py-3 px-6 md:px-12"
                     }`}
             >
                 <div className="max-w-7xl mx-auto flex justify-between items-center gap-4">
                     {/* Logo */}
                     <Link
                         href="/"
-                        className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 rounded-lg shrink-0"
+                        className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg shrink-0"
                     >
                         <div className="relative overflow-hidden rounded-lg transition-colors">
                             <Image
@@ -110,7 +111,7 @@ export default function HeaderNavbar() {
                     </Link>
 
                     {/* Navigation Desktop */}
-                    <nav className="hidden md:flex items-center gap-1 bg-white p-1 rounded-full" aria-label="Navigation principale">
+                    <nav className="hidden md:flex items-center gap-1 bg-background p-1 rounded-full" aria-label="Navigation principale">
                         {PRIMARY_NAV_LINKS.map((link) => {
                             const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
                             return (
@@ -118,9 +119,9 @@ export default function HeaderNavbar() {
                                     key={link.id}
                                     href={link.href}
                                     aria-current={isActive ? "page" : undefined}
-                                    className={`px-3.5 py-2 text-sm font-semibold rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 ${isActive
-                                        ? "bg-[#061224] text-white shadow-xs"
-                                        : "text-stone-700 hover:text-blue-900 hover:bg-stone-100/80"
+                                    className={`px-3.5 py-2 text-sm font-semibold rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${isActive
+                                        ? "bg-brand-navy text-white shadow-xs"
+                                        : "text-stone-700 hover:text-brand-blue hover:bg-stone-100/80"
                                         }`}
                                 >
                                     {link.label}
@@ -134,14 +135,14 @@ export default function HeaderNavbar() {
                         <Link
                             href="/contact"
                             aria-current={isContactActive ? "page" : undefined}
-                            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 ${
-                                isContactActive
-                                    ? "bg-[#061224] text-white ring-2 ring-amber-400"
-                                    : "bg-[#061224] hover:bg-[#0B1E3D] text-white shadow-xs"
-                            }`}
+                            className={buttonVariants({
+                                variant: "primary",
+                                size: "sm",
+                                className: isContactActive ? "ring-2 ring-brand-gold" : undefined,
+                            })}
                         >
                             <span>Parler de votre projet</span>
-                            <ArrowRight className="size-4 text-amber-400" />
+                            <ArrowRight className="size-4 text-brand-gold" />
                         </Link>
                     </div>
 
@@ -150,7 +151,7 @@ export default function HeaderNavbar() {
                         <button
                             ref={menuButtonRef}
                             type="button"
-                            className="p-2.5 text-stone-700 hover:text-blue-900 hover:bg-stone-100 rounded-xl transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
+                            className="p-2.5 text-stone-700 hover:text-brand-blue hover:bg-stone-100 rounded-xl transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                             aria-expanded={isMenuOpen}
                             aria-controls="mobile-menu-drawer"
@@ -177,13 +178,13 @@ export default function HeaderNavbar() {
                         role="dialog"
                         aria-modal="true"
                         aria-label="Menu de navigation"
-                        className="relative w-full max-w-xs h-full bg-white shadow-2xl flex flex-col p-6 overflow-y-auto z-10 animate-in slide-in-from-right duration-300"
+                        className="relative w-full max-w-xs h-full bg-background shadow-2xl flex flex-col p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain z-10 animate-in slide-in-from-right duration-300"
                     >
                         <div className="flex items-center justify-between pb-5 border-b border-stone-100">
                             <Link
                                 href="/"
                                 onClick={() => setIsMenuOpen(false)}
-                                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 rounded-lg"
+                                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
                             >
                                 <Image
                                     src="/logo/logo-fil.png"
@@ -197,7 +198,7 @@ export default function HeaderNavbar() {
                             <button
                                 type="button"
                                 onClick={() => setIsMenuOpen(false)}
-                                className="p-2 text-stone-600 hover:text-stone-950 rounded-lg hover:bg-stone-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                                className="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-stone-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-h-[44px] min-w-[44px] flex items-center justify-center"
                                 aria-label="Fermer le menu"
                             >
                                 <X className="size-5" />
@@ -214,9 +215,9 @@ export default function HeaderNavbar() {
                                                 href={link.href}
                                                 onClick={() => setIsMenuOpen(false)}
                                                 aria-current={isActive ? "page" : undefined}
-                                                className={`block px-4 py-3 text-base font-semibold rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 ${isActive
-                                                    ? "bg-[#061224] text-white"
-                                                    : "text-stone-800 hover:text-blue-900 hover:bg-blue-50/70"
+                                                className={`block px-4 py-3 text-base font-semibold rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive
+                                                    ? "bg-brand-navy text-white"
+                                                    : "text-stone-800 hover:text-brand-blue hover:bg-brand-blue-soft"
                                                     }`}
                                             >
                                                 {link.label}
@@ -232,19 +233,27 @@ export default function HeaderNavbar() {
                                 href="/contact"
                                 onClick={() => setIsMenuOpen(false)}
                                 aria-current={isContactActive ? "page" : undefined}
-                                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#061224] hover:bg-[#0B1E3D] text-white text-sm font-semibold shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
+                                className={buttonVariants({
+                                    variant: "primary",
+                                    size: "lg",
+                                    className: "w-full text-sm",
+                                })}
                             >
                                 <span>Parler de votre projet</span>
-                                <ArrowRight className="size-4 text-amber-400" />
+                                <ArrowRight className="size-4 text-brand-gold" />
                             </Link>
                             <a
                                 href="https://wa.me/221786032020"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => setIsMenuOpen(false)}
-                                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-900 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
+                                className={buttonVariants({
+                                    variant: "outline",
+                                    size: "md",
+                                    className: "w-full",
+                                })}
                             >
-                                <SocialIcon name="whatsapp" className="size-4 text-emerald-700" />
+                                <SocialIcon name="whatsapp" className="size-4 text-success" />
                                 <span>Écrire sur WhatsApp</span>
                             </a>
                         </div>

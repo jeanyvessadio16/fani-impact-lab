@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Home, Mail } from "lucide-react";
 import type { Metadata } from "next";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "404 - Page non trouvée | FANI IMPACT LAB",
@@ -10,8 +12,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-[#061224] text-white border-b border-blue-950">
-      {/* Arrière-plan optimisé */}
+    <main id="main-content" className="relative min-h-hero-home flex items-center justify-center overflow-hidden bg-brand-navy text-white border-b border-brand-navy-border">
       <Image
         src="/images/bg-fil.jpg"
         alt=""
@@ -20,37 +21,34 @@ export default function NotFound() {
         sizes="100vw"
         className="object-cover object-center opacity-40"
       />
+      <div aria-hidden="true" className="absolute inset-0 z-0 bg-brand-navy/85" />
 
-      {/* Masque de lisibilité sombre uni aux reflets bleu marine */}
-      <div aria-hidden="true" className="absolute inset-0 z-0 bg-[#061224]/85" />
-
-      {/* Contenu principal 404 */}
       <div className="relative z-10 w-full px-6 md:px-12 py-24 max-w-4xl mx-auto text-center flex flex-col items-center gap-7">
-        {/* Badge 404 */}
-        <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-900/60 border border-blue-700/60 backdrop-blur-md text-amber-300 text-xs sm:text-sm font-bold tracking-wide">
-          <span>Erreur 404</span>
-        </div>
+        <Badge variant="hero" className="px-4 py-2 text-xs sm:text-sm">
+          Erreur 404
+        </Badge>
 
-        {/* Chiffre 404 géant & Titre */}
         <div className="flex flex-col items-center gap-2">
-          <span className="text-7xl sm:text-9xl font-extrabold text-amber-400 tracking-tighter leading-none select-none">
+          <span className="text-7xl sm:text-9xl font-extrabold text-brand-gold tracking-tighter leading-none select-none">
             404
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight max-w-2xl">
-            Page <span className="text-amber-400">introuvable</span>
+            Page <span className="text-brand-gold">introuvable</span>
           </h1>
         </div>
 
-        {/* Message d'explication */}
         <p className="text-base sm:text-lg text-stone-200 font-medium leading-relaxed max-w-lg">
           La page que vous recherchez n&apos;existe pas, a été déplacée ou est temporairement indisponible.
         </p>
 
-        {/* Boutons d'action CTA */}
         <div className="flex flex-wrap items-center justify-center gap-4 pt-4 w-full sm:w-auto">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 h-12 min-h-[48px] px-8 text-base font-bold bg-amber-400 hover:bg-amber-300 text-[#061224] rounded-xl shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224]"
+            className={buttonVariants({
+              variant: "accent",
+              size: "lg",
+              className: "hover:scale-[1.02]",
+            })}
           >
             <Home className="size-5" />
             <span>Retour à l&apos;accueil</span>
@@ -58,7 +56,10 @@ export default function NotFound() {
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2.5 h-12 min-h-[48px] px-7 text-base font-semibold border border-white/30 bg-white/10 hover:bg-white/20 hover:text-white text-white rounded-xl backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224]"
+            className={buttonVariants({
+              variant: "outline-dark",
+              size: "lg",
+            })}
           >
             <Mail className="size-5" />
             <span>Nous contacter</span>

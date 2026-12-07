@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "@/data/service";
 import { ArrowRight, CheckCircle2, FileText, Target } from "lucide-react";
-import { FadeIn } from "@/components/ui/animated";
+import { buttonVariants } from "@/components/ui/button";
+import { PageHero } from "@/components/ui/page-hero";
+import { CtaBanner } from "@/components/ui/cta-banner";
 
 export const metadata: Metadata = {
   title: "Nos Expertises | Advisory, Écosystèmes, Academy & Research",
@@ -38,49 +39,31 @@ export const metadata: Metadata = {
 
 export default function NosExpertisesPage() {
   return (
-    <main id="main-content" className="relative flex-1 bg-white">
+    <main id="main-content" className="relative flex-1 bg-background">
       {/* HERO SECTION */}
-      <section className="relative min-h-[52vh] flex items-center justify-center overflow-hidden bg-[#061224] text-white border-b border-blue-950">
-        <Image
-          src="/images/bg-fil.jpg"
-          alt=""
-          aria-hidden="true"
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-0 bg-gradient-to-b from-[#061224]/85 via-[#061224]/85 to-[#061224]/95"
-        />
-
-        <div className="relative z-10 w-full px-6 md:px-12 pt-28 pb-16 md:pt-36 md:pb-20 max-w-4xl mx-auto text-center flex flex-col items-center gap-5">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-900/60 border border-blue-700/60 text-amber-300 text-xs sm:text-sm font-bold tracking-wide">
-            <span>4 Pôles d&apos;Excellence</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Nos <span className="text-amber-400">Expertises</span>
-          </h1>
-
-          <p className="text-lg sm:text-xl text-stone-200 font-medium leading-relaxed max-w-2xl">
-            De la clarification stratégique à la recherche appliquée en passant par l&apos;animation écosystémique et la formation, découvrez comment nous accompagnons votre réussite.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        imageSrc="/images/bg-fil.jpg"
+        imageClassName="opacity-40"
+        badge="4 Pôles d'Excellence"
+        title={
+          <>
+            Nos <span className="text-brand-gold">Expertises</span>
+          </>
+        }
+        description="De la clarification stratégique à la recherche appliquée en passant par l'animation écosystémique et la formation, découvrez comment nous accompagnons votre réussite."
+      />
 
       {/* BARRE D'ANCRES RAPIDES */}
       <nav
         aria-label="Accès rapide aux pôles d'expertise"
-        className="sticky top-[60px] sm:top-[64px] z-30 bg-white/95 backdrop-blur-xs border-b border-stone-200"
+        className="sticky top-[60px] sm:top-[64px] z-30 bg-background/95 backdrop-blur-xs border-b border-border"
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-3 flex items-center gap-2 overflow-x-auto">
           {SERVICES.map((service) => (
             <a
               key={service.id}
               href={`#${service.slug}`}
-              className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-200 bg-stone-50 hover:bg-[#061224] hover:text-white hover:border-[#061224] text-stone-800 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
+              className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-surface hover:bg-brand-navy hover:text-white hover:border-brand-navy text-stone-800 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <span className="font-mono text-xs opacity-75">0{service.id}</span>
               <span>{service.title}</span>
@@ -90,7 +73,7 @@ export default function NosExpertisesPage() {
       </nav>
 
       {/* DÉTAIL DES 4 PÔLES */}
-      <section className="relative py-20 bg-white">
+      <section className="relative py-20 bg-background">
         <div className="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto flex flex-col gap-20">
           {SERVICES.map((service, index) => {
             const Icon = service.icon;
@@ -100,26 +83,26 @@ export default function NosExpertisesPage() {
               <div
                 key={service.id}
                 id={service.slug}
-                className={`scroll-mt-36 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start p-8 sm:p-12 rounded-3xl border border-stone-200 ${
-                  isEven ? "bg-stone-50/60" : "bg-white"
+                className={`scroll-mt-36 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start p-8 sm:p-12 rounded-3xl border border-border ${
+                  isEven ? "bg-surface/80" : "bg-background"
                 } shadow-sm`}
               >
                 {/* En-tête du Pôle */}
                 <div className="lg:col-span-5 flex flex-col gap-5">
                   <div className="flex items-center justify-between">
-                    <div className="inline-flex items-center justify-center size-14 rounded-2xl bg-[#061224] text-amber-400 border border-blue-900 shadow-md">
+                    <div className="inline-flex items-center justify-center size-14 rounded-2xl bg-brand-navy text-brand-gold border border-blue-900 shadow-md">
                       <Icon className="size-7" />
                     </div>
-                    <span className="text-sm font-mono text-stone-600 font-bold uppercase tracking-widest">
+                    <span className="text-sm font-mono text-muted-foreground font-bold uppercase tracking-widest">
                       0{service.id} — Pôle
                     </span>
                   </div>
 
                   <div>
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-950 tracking-tight">
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
                       {service.title}
                     </h2>
-                    <p className="text-sm font-bold text-amber-700 uppercase tracking-wider mt-1">
+                    <p className="text-sm font-bold text-brand-gold-text uppercase tracking-wider mt-1">
                       {service.tagline}
                     </p>
                     <div className="h-0.5 w-16 bg-amber-500 rounded-full mt-3" />
@@ -129,11 +112,10 @@ export default function NosExpertisesPage() {
                     {service.description}
                   </p>
 
-                  {/* Livrables */}
                   {service.deliverables && (
-                    <div className="flex flex-col gap-2 mt-2 p-4 rounded-xl bg-white border border-stone-200 shadow-2xs">
-                      <p className="text-xs font-mono font-bold uppercase tracking-wider text-stone-600 flex items-center gap-1.5">
-                        <FileText className="size-4 text-blue-900" />
+                    <div className="flex flex-col gap-2 mt-2 p-4 rounded-xl bg-background border border-border shadow-2xs">
+                      <p className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                        <FileText className="size-4 text-brand-blue" />
                         <span>Livrables Clés & Productions</span>
                       </p>
                       <ul className="flex flex-col gap-1.5 mt-1">
@@ -150,18 +132,22 @@ export default function NosExpertisesPage() {
                   <div className="pt-2">
                     <Link
                       href={`/contact?type=${encodeURIComponent(service.slug)}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#061224] hover:bg-[#0B1E3D] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
+                      className={buttonVariants({
+                        variant: "primary",
+                        size: "md",
+                        className: "hover:scale-[1.02]",
+                      })}
                     >
                       <span>Solliciter le pôle {service.title}</span>
-                      <ArrowRight className="size-4 text-amber-400" />
+                      <ArrowRight className="size-4 text-brand-gold" />
                     </Link>
                   </div>
                 </div>
 
                 {/* Prestations et Domaines d'intervention */}
                 <div className="lg:col-span-7 flex flex-col gap-6">
-                  <h3 className="text-lg font-extrabold text-stone-950 tracking-tight flex items-center gap-2">
-                    <Target className="size-5 text-blue-900" />
+                  <h3 className="text-lg font-extrabold text-foreground tracking-tight flex items-center gap-2">
+                    <Target className="size-5 text-brand-blue" />
                     <span>Domaines d&apos;Intervention & Prestations</span>
                   </h3>
 
@@ -169,14 +155,14 @@ export default function NosExpertisesPage() {
                     {service.list.map((item) => (
                       <div
                         key={item.id}
-                        className="p-5 rounded-2xl bg-white border border-stone-200 shadow-2xs flex flex-col gap-1.5 hover:border-blue-300 transition-colors"
+                        className="p-5 rounded-2xl bg-background border border-border shadow-2xs flex flex-col gap-1.5"
                       >
                         <h4 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                          <CheckCircle2 className="size-4.5 text-blue-900 shrink-0" />
+                          <CheckCircle2 className="size-4.5 text-brand-blue shrink-0" />
                           <span>{item.name}</span>
                         </h4>
                         {item.description && (
-                          <p className="text-xs text-stone-600 leading-relaxed font-normal pl-6">
+                          <p className="text-xs text-muted-foreground leading-relaxed font-normal pl-6">
                             {item.description}
                           </p>
                         )}
@@ -184,12 +170,11 @@ export default function NosExpertisesPage() {
                     ))}
                   </div>
 
-                  {/* Puces des compétences */}
                   <div className="flex flex-wrap gap-2 pt-2">
                     {service.domains.map((dom, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-950 text-xs font-bold"
+                        className="px-3 py-1 rounded-full bg-brand-blue-soft border border-blue-200 text-blue-950 text-xs font-bold"
                       >
                         {dom}
                       </span>
@@ -202,24 +187,11 @@ export default function NosExpertisesPage() {
         </div>
       </section>
 
-      {/* BANNIÈRE CTA */}
-      <section className="relative py-20 bg-[#061224] text-white overflow-hidden">
-        <FadeIn direction="up" className="relative z-10 w-full px-6 md:px-12 max-w-4xl mx-auto text-center flex flex-col items-center gap-7">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-            Besoin d&apos;un accompagnement sur-mesure ?
-          </h2>
-          <p className="text-stone-300 text-base max-w-xl">
-            Chaque organisation a des défis uniques. Rencontrons-nous pour définir l&apos;intervention la plus pertinente.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 min-h-[48px] rounded-xl bg-amber-400 hover:bg-amber-300 text-[#061224] font-bold text-sm shadow-md transition-all hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224]"
-          >
-            <span>Prendre contact</span>
-            <ArrowRight className="size-4" />
-          </Link>
-        </FadeIn>
-      </section>
+      <CtaBanner
+        title="Besoin d'un accompagnement sur-mesure ?"
+        description="Chaque organisation a des défis uniques. Rencontrons-nous pour définir l'intervention la plus pertinente."
+        ctaLabel="Prendre contact"
+      />
     </main>
   );
 }

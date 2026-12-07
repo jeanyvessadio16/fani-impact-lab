@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Image from "next/image";
 import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import ContactForm from "@/components/shared/ContactForm";
 import { COMPANY_CONTACT } from "@/data/navigation";
 import { SocialIcon } from "@/components/ui/SocialIcons";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
     title: "Nous contacter | FANI IMPACT LAB - Ziguinchor & Sénégal",
@@ -46,56 +48,33 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
     return (
-        <main id="main-content" className="relative flex-1 bg-stone-50/60 min-h-screen">
-            {/* ============================================================ */}
-            {/* HERO SECTION CONTACT                                         */}
-            {/* ============================================================ */}
-            <section className="relative min-h-[46vh] flex items-center justify-center overflow-hidden bg-[#061224] text-white border-b border-blue-950">
-                <Image
-                    src="/images/contact-hero.png"
-                    alt=""
-                    aria-hidden="true"
-                    fill
-                    preload
-                    sizes="100vw"
-                    className="object-cover object-bottom opacity-40"
-                />
+        <main id="main-content" className="relative flex-1 bg-surface min-h-screen-safe">
+            {/* HERO SECTION CONTACT */}
+            <PageHero
+                imageSrc="/images/contact-hero.png"
+                imageClassName="object-bottom opacity-40"
+                overlayClassName="bg-gradient-to-r from-brand-navy/95 via-brand-navy/90 to-brand-navy/75"
+                contentClassName="pb-20 md:pb-24"
+                badge="Prendre contact"
+                title={
+                    <>
+                        Discutons de votre <span className="text-brand-gold">projet</span>
+                    </>
+                }
+                description="Une question, une idée ou un projet à fort impact ? Notre équipe est à votre écoute pour vous accompagner."
+            />
 
-                {/* Masque de lisibilité sombre uni aux reflets bleu marine */}
-                <div
-                    aria-hidden="true"
-                    className="absolute inset-0 z-0 bg-gradient-to-b from-[#061224]/92 via-[#061224]/85 to-[#061224]/95"
-                />
-
-                <div className="relative z-10 w-full px-6 md:px-12 pt-28 pb-16 md:pt-36 md:pb-20 max-w-4xl mx-auto text-center flex flex-col items-center gap-4">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-900/60 border border-blue-700/60 backdrop-blur-md text-amber-300 text-xs sm:text-sm font-bold tracking-wide">
-                        <span>Prendre contact</span>
-                    </div>
-
-                    <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                        Discutons de votre <span className="text-amber-400">projet</span>
-                    </h1>
-
-                    <p className="text-base sm:text-lg text-stone-200 font-medium leading-relaxed max-w-xl">
-                        Une question, une idée ou un projet à fort impact ? Notre équipe est à votre écoute pour vous accompagner.
-                    </p>
-                </div>
-            </section>
-
-            {/* ============================================================ */}
-            {/* CONTACTS DIRECTS & FORMULAIRE                                */}
-            {/* ============================================================ */}
+            {/* CONTACTS DIRECTS & FORMULAIRE */}
             <section className="relative z-20 -mt-10 pb-20 px-4 sm:px-6 md:px-12 max-w-6xl mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    {/* Colonne latérale : Contacts directs */}
                     <aside className="lg:col-span-5 flex flex-col gap-5" aria-label="Coordonnées directes">
-                        <div className="rounded-2xl border border-stone-200 bg-white shadow-xl p-6 sm:p-8 flex flex-col gap-6">
+                        <Card className="shadow-xl p-6 sm:p-8 flex flex-col gap-6">
                             <div className="flex flex-col gap-2">
-                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold w-fit">
-                                    <Clock className="size-3.5 text-emerald-700" />
+                                <Badge variant="success" className="px-3 py-1">
+                                    <Clock className="size-3.5 text-success" />
                                     <span>Réponse sous 24 à 48h ouvrées</span>
-                                </div>
-                                <h2 className="text-xl sm:text-2xl font-extrabold text-[#061224] tracking-tight mt-1">
+                                </Badge>
+                                <h2 className="text-xl sm:text-2xl font-extrabold text-brand-navy tracking-tight mt-1">
                                     Contacts directs
                                 </h2>
                                 <p className="text-sm text-stone-700 leading-relaxed">
@@ -107,7 +86,7 @@ export default function ContactPage() {
                                 href="https://wa.me/221786032020"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2"
+                                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-success hover:bg-emerald-900 text-white text-sm font-bold shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success focus-visible:ring-offset-2"
                             >
                                 <SocialIcon name="whatsapp" className="size-5" />
                                 <span>Écrire sur WhatsApp</span>
@@ -118,16 +97,16 @@ export default function ContactPage() {
                                 <li>
                                     <a
                                         href={`tel:${COMPANY_CONTACT.phone.replace(/\s+/g, "")}`}
-                                        className="group flex items-start gap-3 text-sm text-stone-800 hover:text-blue-900 transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
+                                        className="group flex items-start gap-3 text-sm text-stone-800 hover:text-brand-blue transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                     >
-                                        <span className="inline-flex items-center justify-center size-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 shrink-0 group-hover:bg-[#061224] group-hover:text-amber-400 transition-colors">
+                                        <span className="inline-flex items-center justify-center size-10 rounded-xl bg-brand-blue-soft border border-blue-200 text-brand-blue shrink-0 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
                                             <Phone className="size-4" />
                                         </span>
                                         <span className="flex flex-col">
-                                            <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                                            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                                 Téléphone
                                             </span>
-                                            <span className="font-semibold text-stone-950">{COMPANY_CONTACT.phone}</span>
+                                            <span className="font-semibold text-foreground">{COMPANY_CONTACT.phone}</span>
                                         </span>
                                     </a>
                                 </li>
@@ -135,42 +114,41 @@ export default function ContactPage() {
                                 <li>
                                     <a
                                         href={`mailto:${COMPANY_CONTACT.email}`}
-                                        className="group flex items-start gap-3 text-sm text-stone-800 hover:text-blue-900 transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
+                                        className="group flex items-start gap-3 text-sm text-stone-800 hover:text-brand-blue transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                     >
-                                        <span className="inline-flex items-center justify-center size-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 shrink-0 group-hover:bg-[#061224] group-hover:text-amber-400 transition-colors">
+                                        <span className="inline-flex items-center justify-center size-10 rounded-xl bg-brand-blue-soft border border-blue-200 text-brand-blue shrink-0 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
                                             <Mail className="size-4" />
                                         </span>
                                         <span className="flex flex-col">
-                                            <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                                            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                                 Email professionnel
                                             </span>
-                                            <span className="font-semibold text-stone-950 break-all">{COMPANY_CONTACT.email}</span>
+                                            <span className="font-semibold text-foreground break-all">{COMPANY_CONTACT.email}</span>
                                         </span>
                                     </a>
                                 </li>
 
                                 <li className="flex items-start gap-3 text-sm text-stone-800">
-                                    <span className="inline-flex items-center justify-center size-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 shrink-0">
+                                    <span className="inline-flex items-center justify-center size-10 rounded-xl bg-brand-blue-soft border border-blue-200 text-brand-blue shrink-0">
                                         <MapPin className="size-4" />
                                     </span>
                                     <span className="flex flex-col">
-                                        <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                             Siège & Bureau Régional
                                         </span>
-                                        <span className="font-semibold text-stone-950">
+                                        <span className="font-semibold text-foreground">
                                             Santhiaba, Ziguinchor — Casamance, Sénégal
                                         </span>
                                     </span>
                                 </li>
                             </ul>
-                        </div>
+                        </Card>
                     </aside>
 
-                    {/* Colonne principale : Formulaire */}
                     <div className="lg:col-span-7 w-full">
                         <Suspense
                             fallback={
-                                <div className="h-[540px] w-full rounded-2xl bg-white border border-stone-200 shadow-xl animate-pulse" />
+                                <div className="h-[540px] w-full rounded-2xl bg-background border border-border shadow-xl animate-pulse" />
                             }
                         >
                             <ContactForm />

@@ -13,7 +13,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-[#061224] text-stone-200 border-t border-blue-950">
+    <footer className="relative bg-brand-navy text-stone-200 border-t border-brand-navy-border">
       {/* ── Main content ── */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
@@ -22,9 +22,9 @@ export default function Footer() {
           <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
-              className="flex items-center gap-3 group w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224] rounded-xl"
+              className="flex items-center gap-3 group w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy rounded-xl"
             >
-              <div className="relative overflow-hidden rounded-xl px-2.5 py-1.5 bg-white border border-blue-900 group-hover:border-amber-500/60 transition-colors">
+              <div className="relative overflow-hidden rounded-xl px-2.5 py-1.5 bg-background border border-blue-900 group-hover:border-amber-500/60 transition-colors">
                 <Image
                   src="/logo/logo-fil.png"
                   alt="Logo FANI IMPACT LAB"
@@ -51,7 +51,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={name}
                     title={name}
-                    className="size-11 inline-flex items-center justify-center rounded-xl bg-blue-950/80 border border-blue-900/60 text-stone-300 hover:text-amber-400 hover:bg-blue-900/80 hover:border-amber-500/40 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224]"
+                    className="size-11 inline-flex items-center justify-center rounded-xl bg-brand-navy-surface border border-blue-900/60 text-stone-300 hover:text-brand-gold hover:bg-blue-900/80 hover:border-amber-500/40 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                   >
                     <SocialIcon name={icon} className="size-4" />
                   </a>
@@ -71,9 +71,9 @@ export default function Footer() {
                 <li key={id}>
                   <Link
                     href={href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-stone-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224] rounded"
+                    className="group inline-flex items-center gap-1.5 text-sm text-stone-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy rounded"
                   >
-                    <ArrowUpRight className="size-3.5 text-amber-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-3.5 text-brand-gold transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     {label}
                   </Link>
                 </li>
@@ -92,9 +92,9 @@ export default function Footer() {
                 <li key={id}>
                   <Link
                     href={href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-stone-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224] rounded"
+                    className="group inline-flex items-center gap-1.5 text-sm text-stone-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy rounded"
                   >
-                    <ArrowUpRight className="size-3.5 text-amber-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-3.5 text-brand-gold transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     {label}
                   </Link>
                 </li>
@@ -112,9 +112,9 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${COMPANY_CONTACT.email}`}
-                  className="group flex items-start gap-3 text-sm text-stone-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224] rounded"
+                  className="group flex items-start gap-3 text-sm text-stone-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy rounded"
                 >
-                  <div className="mt-0.5 inline-flex items-center justify-center size-7 rounded-lg bg-blue-900/50 border border-blue-700/40 text-amber-400 shrink-0 group-hover:bg-blue-800/60 transition-colors">
+                  <div className="mt-0.5 inline-flex items-center justify-center size-7 rounded-lg bg-blue-900/50 border border-blue-700/40 text-brand-gold shrink-0 group-hover:bg-blue-800/60 transition-colors">
                     <Mail className="size-3.5" />
                   </div>
                   <span>{COMPANY_CONTACT.email}</span>
@@ -123,16 +123,16 @@ export default function Footer() {
               <li>
                 <a
                   href={`tel:${COMPANY_CONTACT.phone.replace(/\s+/g, '')}`}
-                  className="group flex items-start gap-3 text-sm text-stone-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224] rounded"
+                  className="group flex items-start gap-3 text-sm text-stone-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy rounded"
                 >
-                  <div className="mt-0.5 inline-flex items-center justify-center size-7 rounded-lg bg-blue-900/50 border border-blue-700/40 text-amber-400 shrink-0 group-hover:bg-blue-800/60 transition-colors">
+                  <div className="mt-0.5 inline-flex items-center justify-center size-7 rounded-lg bg-blue-900/50 border border-blue-700/40 text-brand-gold shrink-0 group-hover:bg-blue-800/60 transition-colors">
                     <Phone className="size-3.5" />
                   </div>
                   <span>{COMPANY_CONTACT.phone}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-stone-300">
-                <div className="mt-0.5 inline-flex items-center justify-center size-7 rounded-lg bg-blue-900/50 border border-blue-700/40 text-amber-400 shrink-0">
+                <div className="mt-0.5 inline-flex items-center justify-center size-7 rounded-lg bg-blue-900/50 border border-blue-700/40 text-brand-gold shrink-0">
                   <MapPin className="size-3.5" />
                 </div>
                 <span>Santhiaba, Ziguinchor — Casamance, Sénégal</span>
@@ -142,14 +142,14 @@ export default function Footer() {
         </div>
 
         {/* ── Bottom bar ── */}
-        <div className="mt-12 pt-6 border-t border-blue-950 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-300">
+        <div className="mt-12 pt-6 border-t border-brand-navy-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-300">
           <p>© {year} FANI IMPACT LAB (FIL). Tous droits réservés. Ziguinchor, Sénégal.</p>
           <div className="flex items-center gap-4">
             {FOOTER_LEGAL_LINKS.map((legalLink) => (
               <Link
                 key={legalLink.id}
                 href={legalLink.href}
-                className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061224] rounded"
+                className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy rounded"
               >
                 {legalLink.label}
               </Link>
