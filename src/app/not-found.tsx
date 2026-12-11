@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Home, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -50,8 +49,7 @@ export default function NotFound() {
               className: "hover:scale-[1.02]",
             })}
           >
-            <Home className="size-5" />
-            <span>Retour à l&apos;accueil</span>
+            Retour à l&apos;accueil
           </Link>
 
           <Link
@@ -61,8 +59,7 @@ export default function NotFound() {
               size: "lg",
             })}
           >
-            <Mail className="size-5" />
-            <span>Nous contacter</span>
+            Nous contacter
           </Link>
         </div>
       </div>

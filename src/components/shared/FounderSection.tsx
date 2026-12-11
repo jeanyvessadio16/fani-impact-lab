@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SocialIcon } from "@/components/ui/SocialIcons";
 import { FOUNDER_INFO } from "@/data/about";
 import { Section, SectionHeader } from "@/components/ui/section";
@@ -59,7 +59,7 @@ export default function FounderSection() {
             <p className="text-brand-blue font-bold text-sm tracking-wide">
               {FOUNDER_INFO.title}
             </p>
-            <div className="h-0.5 w-12 rounded-full bg-amber-500 mt-2" />
+            <div className="h-0.5 w-12 rounded-full bg-gradient-to-r from-brand-gold to-brand-green-light mt-2" />
           </div>
 
           <div className="flex flex-col gap-4 text-stone-800 text-base leading-relaxed font-normal">
@@ -74,8 +74,8 @@ export default function FounderSection() {
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {FOUNDER_INFO.skills.map((skill, index) => (
-                <div key={index} className="flex items-start gap-2 text-xs font-semibold text-stone-800 bg-background p-2.5 rounded-xl border border-border">
-                  <CheckCircle2 className="size-4 text-brand-blue shrink-0 mt-0.5" />
+                <div key={index} className="flex items-start gap-2.5 text-xs font-semibold text-stone-800 bg-background p-3 rounded-xl border border-border">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-green shrink-0 mt-1.5" />
                   <span>{skill}</span>
                 </div>
               ))}

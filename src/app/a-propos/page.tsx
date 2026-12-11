@@ -59,6 +59,36 @@ export default function APropos() {
           </>
         }
         description="FANI IMPACT LAB est une structure portée par une ambition claire : structurer les écosystèmes et accompagner la transformation des organisations en Afrique avec rigueur et proximité."
+        highlights={[
+          "20+ ans d'expertise terrain",
+          "Méthode propriétaire Le FIL",
+          "Ancrage Casamance, Sénégal & Afrique",
+        ]}
+        aside={
+          <div className="rounded-3xl bg-brand-navy-surface/95 border border-brand-navy-border shadow-2xl p-6 sm:p-7 flex flex-col gap-4 backdrop-blur-sm">
+            <p className="text-xs font-mono font-bold uppercase tracking-wider text-brand-green-light">
+              Repères clés
+            </p>
+            <dl className="flex flex-col divide-y divide-brand-navy-border">
+              <div className="py-3 first:pt-0 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-stone-300">Direction générale</dt>
+                <dd className="text-sm font-bold text-white text-right">Fatoumata Niang</dd>
+              </div>
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-stone-300">Expérience cumulée</dt>
+                <dd className="text-sm font-bold text-brand-gold text-right">20+ ans</dd>
+              </div>
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-stone-300">Plaidoyer institutionnel</dt>
+                <dd className="text-sm font-bold text-white text-right">Startup Act Sénégal</dd>
+              </div>
+              <div className="py-3 last:pb-0 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-stone-300">Siège régional</dt>
+                <dd className="text-sm font-bold text-white text-right">Ziguinchor, Sénégal</dd>
+              </div>
+            </dl>
+          </div>
+        }
       />
 
       <ConvictionSection />

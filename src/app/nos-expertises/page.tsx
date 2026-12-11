@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES } from "@/data/service";
-import { ArrowRight, CheckCircle2, FileText, Target } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/page-hero";
 import { CtaBanner } from "@/components/ui/cta-banner";
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     url: "https://fanimpactlab.vercel.app/nos-expertises",
     images: [
       {
-        url: "/logo/logo-fil.png",
-        width: 1200,
-        height: 630,
+        url: "/logo/Logo-FANI-Impact-Lab.png",
+        width: 1536,
+        height: 1024,
         alt: "Nos Expertises FANI IMPACT LAB",
       },
     ],
@@ -51,6 +51,38 @@ export default function NosExpertisesPage() {
           </>
         }
         description="De la clarification stratégique à la recherche appliquée en passant par l'animation écosystémique et la formation, découvrez comment nous accompagnons votre réussite."
+        highlights={[
+          "Interventions sur-mesure",
+          "Livrables concrets & mesurables",
+          "Secteurs public, privé & bailleurs",
+        ]}
+        aside={
+          <div className="rounded-3xl bg-brand-navy-surface/95 border border-brand-navy-border shadow-2xl p-6 flex flex-col gap-3 backdrop-blur-sm">
+            <p className="text-xs font-mono font-bold uppercase tracking-wider text-brand-green-light">
+              Accès rapide aux pôles
+            </p>
+            <ul className="flex flex-col gap-2">
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <a
+                    href={`#${service.slug}`}
+                    className="group flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-brand-navy/60 border border-brand-navy-border hover:border-brand-gold/60 hover:bg-brand-navy transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                  >
+                    <span className="flex items-center gap-3 min-w-0">
+                      <span className="text-xs font-mono font-bold text-brand-gold">
+                        0{service.id}
+                      </span>
+                      <span className="text-sm font-bold text-white truncate">
+                        {service.title}
+                      </span>
+                    </span>
+                    <ArrowRight className="size-4 text-brand-gold shrink-0 transition-transform group-hover:translate-x-1" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        }
       />
 
       {/* BARRE D'ANCRES RAPIDES */}
@@ -76,7 +108,6 @@ export default function NosExpertisesPage() {
       <section className="relative py-20 bg-background">
         <div className="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto flex flex-col gap-20">
           {SERVICES.map((service, index) => {
-            const Icon = service.icon;
             const isEven = index % 2 === 0;
 
             return (
@@ -89,14 +120,9 @@ export default function NosExpertisesPage() {
               >
                 {/* En-tête du Pôle */}
                 <div className="lg:col-span-5 flex flex-col gap-5">
-                  <div className="flex items-center justify-between">
-                    <div className="inline-flex items-center justify-center size-14 rounded-2xl bg-brand-navy text-brand-gold border border-blue-900 shadow-md">
-                      <Icon className="size-7" />
-                    </div>
-                    <span className="text-sm font-mono text-muted-foreground font-bold uppercase tracking-widest">
-                      0{service.id} — Pôle
-                    </span>
-                  </div>
+                  <span className="text-xs font-mono text-brand-gold-text font-bold uppercase tracking-widest">
+                    0{service.id} — Pôle
+                  </span>
 
                   <div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
@@ -105,7 +131,7 @@ export default function NosExpertisesPage() {
                     <p className="text-sm font-bold text-brand-gold-text uppercase tracking-wider mt-1">
                       {service.tagline}
                     </p>
-                    <div className="h-0.5 w-16 bg-amber-500 rounded-full mt-3" />
+                    <div className="h-0.5 w-16 bg-gradient-to-r from-brand-gold to-brand-green-light rounded-full mt-3" />
                   </div>
 
                   <p className="text-base text-stone-700 leading-relaxed font-normal">
@@ -114,14 +140,13 @@ export default function NosExpertisesPage() {
 
                   {service.deliverables && (
                     <div className="flex flex-col gap-2 mt-2 p-4 rounded-xl bg-background border border-border shadow-2xs">
-                      <p className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                        <FileText className="size-4 text-brand-blue" />
-                        <span>Livrables Clés & Productions</span>
+                      <p className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
+                        Livrables Clés & Productions
                       </p>
                       <ul className="flex flex-col gap-1.5 mt-1">
                         {service.deliverables.map((item, i) => (
                           <li key={i} className="text-xs text-stone-800 font-medium flex items-center gap-2">
-                            <span className="size-1.5 rounded-full bg-amber-500 shrink-0" />
+                            <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-gold shrink-0" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -146,9 +171,8 @@ export default function NosExpertisesPage() {
 
                 {/* Prestations et Domaines d'intervention */}
                 <div className="lg:col-span-7 flex flex-col gap-6">
-                  <h3 className="text-lg font-extrabold text-foreground tracking-tight flex items-center gap-2">
-                    <Target className="size-5 text-brand-blue" />
-                    <span>Domaines d&apos;Intervention & Prestations</span>
+                  <h3 className="text-lg font-extrabold text-foreground tracking-tight">
+                    Domaines d&apos;Intervention & Prestations
                   </h3>
 
                   <div className="flex flex-col gap-4">
@@ -157,12 +181,12 @@ export default function NosExpertisesPage() {
                         key={item.id}
                         className="p-5 rounded-2xl bg-background border border-border shadow-2xs flex flex-col gap-1.5"
                       >
-                        <h4 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                          <CheckCircle2 className="size-4.5 text-brand-blue shrink-0" />
+                        <h4 className="text-base font-bold text-stone-900 flex items-center gap-2.5">
+                          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-green shrink-0" />
                           <span>{item.name}</span>
                         </h4>
                         {item.description && (
-                          <p className="text-xs text-muted-foreground leading-relaxed font-normal pl-6">
+                          <p className="text-xs text-muted-foreground leading-relaxed font-normal pl-4">
                             {item.description}
                           </p>
                         )}

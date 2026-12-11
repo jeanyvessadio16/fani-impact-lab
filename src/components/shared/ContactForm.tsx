@@ -3,14 +3,14 @@
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardHeader, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { FadeIn } from "@/components/ui/animated";
 import { contactSchema, TYPE_BESOIN_OPTIONS, resolveNeedType, type ContactFormData } from "@/validations/contact";
 
 export default function ContactForm() {
@@ -141,285 +141,294 @@ export default function ContactForm() {
     };
 
     return (
-        <FadeIn direction="up" className="w-full">
-            <Card className="w-full shadow-xl p-2 sm:p-4">
-                <CardHeader className="gap-2">
-                    <CardTitle className="text-2xl sm:text-3xl text-brand-navy">
-                        Construisons le prochain impact.
-                    </CardTitle>
-                    <CardDescription className="text-stone-700 font-medium">
-                        Vous avez un projet, une problématique stratégique ou une initiative à développer ? Échangeons sur la manière dont FIL peut vous accompagner.
-                    </CardDescription>
-                    <p className="text-xs text-muted-foreground pt-1">
-                        Les champs marqués d&apos;un <span className="text-brand-gold-text font-bold">*</span> sont obligatoires.
+        <Card className="w-full rounded-3xl shadow-xl p-1 sm:p-2">
+            <CardHeader className="gap-2 pb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Badge variant="light">Prendre contact</Badge>
+                    <p className="text-xs text-muted-foreground">
+                        Champs marqués <span className="text-brand-gold-text font-bold">*</span> obligatoires
                     </p>
-                </CardHeader>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight leading-tight">
+                    Discutons de votre <span className="text-brand-blue">projet</span>
+                </h1>
+                <CardDescription className="text-stone-700 font-medium">
+                    Présentez-nous votre besoin ou initiative : notre équipe vous répond sous 24 à 48h ouvrées.
+                </CardDescription>
+            </CardHeader>
 
-                <CardContent>
-                    {submissionStatus === "success" && (
-                        <div
-                            role="status"
-                            aria-live="polite"
-                            className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3 text-sm font-medium animate-in fade-in duration-300"
-                        >
-                            <CheckCircle2 className="size-5 text-success shrink-0 mt-0.5" />
-                            <div>
-                                <p className="font-bold text-emerald-950">Demande envoyée avec succès</p>
-                                <p className="mt-0.5">{statusMessage}</p>
-                            </div>
+            <CardContent className="pt-2">
+                {submissionStatus === "success" && (
+                    <div
+                        role="status"
+                        aria-live="polite"
+                        className="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3 text-sm font-medium animate-in fade-in duration-300"
+                    >
+                        <CheckCircle2 className="size-5 text-success shrink-0 mt-0.5" />
+                        <div>
+                            <p className="font-bold text-emerald-950">Demande envoyée avec succès</p>
+                            <p className="mt-0.5">{statusMessage}</p>
                         </div>
-                    )}
+                    </div>
+                )}
 
-                    {submissionStatus === "error" && statusMessage && (
-                        <div
-                            role="alert"
-                            className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3 text-sm font-medium animate-in fade-in duration-300"
-                        >
-                            <AlertCircle className="size-5 text-destructive shrink-0 mt-0.5" />
-                            <div>
-                                <p className="font-bold text-red-950">Attention</p>
-                                <p className="mt-0.5">{statusMessage}</p>
-                            </div>
+                {submissionStatus === "error" && statusMessage && (
+                    <div
+                        role="alert"
+                        className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3 text-sm font-medium animate-in fade-in duration-300"
+                    >
+                        <AlertCircle className="size-5 text-destructive shrink-0 mt-0.5" />
+                        <div>
+                            <p className="font-bold text-red-950">Attention</p>
+                            <p className="mt-0.5">{statusMessage}</p>
                         </div>
-                    )}
+                    </div>
+                )}
 
-                    <form ref={formRef} onSubmit={onSubmit} className="py-2 flex flex-col gap-5" noValidate>
-                        <input
-                            type="checkbox"
-                            name="botcheck"
-                            checked={botcheck}
-                            onChange={(e) => setBotcheck(e.target.checked)}
-                            tabIndex={-1}
-                            aria-hidden="true"
-                            className="hidden"
-                        />
+                <form ref={formRef} onSubmit={onSubmit} className="flex flex-col gap-3.5" noValidate>
+                    <input
+                        type="checkbox"
+                        name="botcheck"
+                        checked={botcheck}
+                        onChange={(e) => setBotcheck(e.target.checked)}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="hidden"
+                    />
 
-                        {/* Nom & Prénom */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="lastname">
-                                    Nom <span className="text-brand-gold-text" aria-hidden="true">*</span>
-                                </Label>
-                                <Input
-                                    id="lastname"
-                                    name="lastname"
-                                    type="text"
-                                    required
-                                    autoComplete="family-name"
-                                    value={values.lastname}
-                                    onChange={handleChange}
-                                    placeholder="Votre nom"
-                                    aria-invalid={!!errors.lastname}
-                                    aria-describedby={errors.lastname ? "lastname-error" : undefined}
-                                />
-                                {errors.lastname && (
-                                    <p id="lastname-error" className="text-xs text-destructive font-semibold">{errors.lastname}</p>
-                                )}
-                            </div>
-
-                            <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="firstname">
-                                    Prénom <span className="text-brand-gold-text" aria-hidden="true">*</span>
-                                </Label>
-                                <Input
-                                    id="firstname"
-                                    name="firstname"
-                                    type="text"
-                                    required
-                                    autoComplete="given-name"
-                                    value={values.firstname}
-                                    onChange={handleChange}
-                                    placeholder="Votre prénom"
-                                    aria-invalid={!!errors.firstname}
-                                    aria-describedby={errors.firstname ? "firstname-error" : undefined}
-                                />
-                                {errors.firstname && (
-                                    <p id="firstname-error" className="text-xs text-destructive font-semibold">{errors.firstname}</p>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Organisation & Fonction (facultatifs) */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="organisation">
-                                    Organisation <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
-                                </Label>
-                                <Input
-                                    id="organisation"
-                                    name="organisation"
-                                    type="text"
-                                    autoComplete="organization"
-                                    value={values.organisation}
-                                    onChange={handleChange}
-                                    placeholder="Nom de votre entreprise / institution"
-                                    aria-invalid={!!errors.organisation}
-                                    aria-describedby={errors.organisation ? "organisation-error" : undefined}
-                                />
-                                {errors.organisation && (
-                                    <p id="organisation-error" className="text-xs text-destructive font-semibold">{errors.organisation}</p>
-                                )}
-                            </div>
-
-                            <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="fonction">
-                                    Fonction <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
-                                </Label>
-                                <Input
-                                    id="fonction"
-                                    name="fonction"
-                                    type="text"
-                                    autoComplete="organization-title"
-                                    value={values.fonction}
-                                    onChange={handleChange}
-                                    placeholder="Ex: Fondateur, Directeur, Responsable..."
-                                    aria-invalid={!!errors.fonction}
-                                    aria-describedby={errors.fonction ? "fonction-error" : undefined}
-                                />
-                                {errors.fonction && (
-                                    <p id="fonction-error" className="text-xs text-destructive font-semibold">{errors.fonction}</p>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Email & Téléphone */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="email">
-                                    Email professionnel <span className="text-brand-gold-text" aria-hidden="true">*</span>
-                                </Label>
-                                <Input
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    required
-                                    autoComplete="email"
-                                    value={values.email}
-                                    onChange={handleChange}
-                                    placeholder="exemple@organisation.com"
-                                    aria-invalid={!!errors.email}
-                                    aria-describedby={errors.email ? "email-error" : undefined}
-                                />
-                                {errors.email && (
-                                    <p id="email-error" className="text-xs text-destructive font-semibold">{errors.email}</p>
-                                )}
-                            </div>
-
-                            <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="phone">
-                                    Téléphone / WhatsApp <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
-                                </Label>
-                                <Input
-                                    id="phone"
-                                    name="phone"
-                                    type="tel"
-                                    autoComplete="tel"
-                                    value={values.phone}
-                                    onChange={handleChange}
-                                    placeholder="+221 78 603 20 20"
-                                    aria-invalid={!!errors.phone}
-                                    aria-describedby={errors.phone ? "phone-error" : undefined}
-                                />
-                                {errors.phone && (
-                                    <p id="phone-error" className="text-xs text-destructive font-semibold">{errors.phone}</p>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Type de besoin */}
-                        <div className="flex flex-col gap-1.5">
-                            <Label htmlFor="typeBesoin">
-                                Type de besoin principal <span className="text-brand-gold-text" aria-hidden="true">*</span>
+                    {/* Nom & Prénom */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="lastname">
+                                Nom <span className="text-brand-gold-text" aria-hidden="true">*</span>
                             </Label>
-                            <Select
-                                id="typeBesoin"
-                                name="typeBesoin"
-                                value={values.typeBesoin}
+                            <Input
+                                id="lastname"
+                                name="lastname"
+                                type="text"
+                                required
+                                autoComplete="family-name"
+                                value={values.lastname}
                                 onChange={handleChange}
-                                aria-invalid={!!errors.typeBesoin}
-                                aria-describedby={errors.typeBesoin ? "typeBesoin-error" : undefined}
-                            >
-                                {TYPE_BESOIN_OPTIONS.map((option) => (
-                                    <option key={option} value={option}>
-                                        {option}
-                                    </option>
-                                ))}
-                            </Select>
-                            {errors.typeBesoin && (
-                                <p id="typeBesoin-error" className="text-xs text-destructive font-semibold">{errors.typeBesoin}</p>
+                                placeholder="Votre nom"
+                                className="sm:h-10"
+                                aria-invalid={!!errors.lastname}
+                                aria-describedby={errors.lastname ? "lastname-error" : undefined}
+                            />
+                            {errors.lastname && (
+                                <p id="lastname-error" className="text-xs text-destructive font-semibold">{errors.lastname}</p>
                             )}
                         </div>
 
-                        {/* Message */}
-                        <div className="flex flex-col gap-1.5">
-                            <Label htmlFor="message">
-                                Précisions sur votre projet ou besoin <span className="text-brand-gold-text" aria-hidden="true">*</span>
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="firstname">
+                                Prénom <span className="text-brand-gold-text" aria-hidden="true">*</span>
                             </Label>
-                            <Textarea
-                                id="message"
-                                name="message"
+                            <Input
+                                id="firstname"
+                                name="firstname"
+                                type="text"
                                 required
-                                value={values.message}
+                                autoComplete="given-name"
+                                value={values.firstname}
                                 onChange={handleChange}
-                                placeholder="Décrivez succinctement votre projet, vos attentes et vos délais..."
-                                rows={4}
-                                aria-invalid={!!errors.message}
-                                aria-describedby={errors.message ? "message-error message-counter" : "message-counter"}
+                                placeholder="Votre prénom"
+                                className="sm:h-10"
+                                aria-invalid={!!errors.firstname}
+                                aria-describedby={errors.firstname ? "firstname-error" : undefined}
                             />
-                            <div className="flex items-start justify-between gap-3">
-                                {errors.message ? (
-                                    <p id="message-error" className="text-xs text-destructive font-semibold">{errors.message}</p>
-                                ) : (
-                                    <span />
-                                )}
-                                <span
-                                    id="message-counter"
-                                    className={`text-xs tabular-nums shrink-0 ${
-                                        values.message.length > 1000 ? "text-destructive font-semibold" : "text-muted-foreground"
-                                    }`}
-                                >
-                                    {values.message.length} / 1000
-                                </span>
-                            </div>
+                            {errors.firstname && (
+                                <p id="firstname-error" className="text-xs text-destructive font-semibold">{errors.firstname}</p>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Email & Téléphone */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="email">
+                                Email professionnel <span className="text-brand-gold-text" aria-hidden="true">*</span>
+                            </Label>
+                            <Input
+                                id="email"
+                                name="email"
+                                type="email"
+                                required
+                                autoComplete="email"
+                                value={values.email}
+                                onChange={handleChange}
+                                placeholder="exemple@organisation.com"
+                                className="sm:h-10"
+                                aria-invalid={!!errors.email}
+                                aria-describedby={errors.email ? "email-error" : undefined}
+                            />
+                            {errors.email && (
+                                <p id="email-error" className="text-xs text-destructive font-semibold">{errors.email}</p>
+                            )}
                         </div>
 
-                        {/* Submit Button */}
-                        <CardFooter className="px-0 pt-3 pb-0 bg-transparent border-none flex flex-col gap-3">
-                            <Button
-                                type="submit"
-                                variant="primary"
-                                size="lg"
-                                disabled={submissionStatus === "loading"}
-                                className="w-full"
-                            >
-                                {submissionStatus === "loading" ? (
-                                    <>
-                                        <Loader2 className="size-4 text-brand-gold animate-spin" />
-                                        Envoi en cours...
-                                    </>
-                                ) : (
-                                    <>
-                                        <Send className="size-4 text-brand-gold" />
-                                        Envoyer ma demande
-                                    </>
-                                )}
-                            </Button>
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="phone">
+                                Téléphone / WhatsApp <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
+                            </Label>
+                            <Input
+                                id="phone"
+                                name="phone"
+                                type="tel"
+                                autoComplete="tel"
+                                value={values.phone}
+                                onChange={handleChange}
+                                placeholder="+221 78 603 20 20"
+                                className="sm:h-10"
+                                aria-invalid={!!errors.phone}
+                                aria-describedby={errors.phone ? "phone-error" : undefined}
+                            />
+                            {errors.phone && (
+                                <p id="phone-error" className="text-xs text-destructive font-semibold">{errors.phone}</p>
+                            )}
+                        </div>
+                    </div>
 
-                            <p className="text-xs text-muted-foreground text-center leading-relaxed">
-                                Vos données sont utilisées uniquement pour répondre à votre demande.{" "}
-                                <Link
-                                    href="/politique-de-confidentialite"
-                                    className="text-brand-blue font-semibold underline underline-offset-2 hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
-                                >
-                                    Politique de confidentialité
-                                </Link>
-                                .
-                            </p>
-                        </CardFooter>
-                    </form>
-                </CardContent>
-            </Card>
-        </FadeIn>
+                    {/* Organisation & Fonction (facultatifs) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="organisation">
+                                Organisation <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
+                            </Label>
+                            <Input
+                                id="organisation"
+                                name="organisation"
+                                type="text"
+                                autoComplete="organization"
+                                value={values.organisation}
+                                onChange={handleChange}
+                                placeholder="Entreprise / institution"
+                                className="sm:h-10"
+                                aria-invalid={!!errors.organisation}
+                                aria-describedby={errors.organisation ? "organisation-error" : undefined}
+                            />
+                            {errors.organisation && (
+                                <p id="organisation-error" className="text-xs text-destructive font-semibold">{errors.organisation}</p>
+                            )}
+                        </div>
+
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="fonction">
+                                Fonction <span className="text-xs font-normal text-muted-foreground">(facultatif)</span>
+                            </Label>
+                            <Input
+                                id="fonction"
+                                name="fonction"
+                                type="text"
+                                autoComplete="organization-title"
+                                value={values.fonction}
+                                onChange={handleChange}
+                                placeholder="Ex: Fondateur, Directeur..."
+                                className="sm:h-10"
+                                aria-invalid={!!errors.fonction}
+                                aria-describedby={errors.fonction ? "fonction-error" : undefined}
+                            />
+                            {errors.fonction && (
+                                <p id="fonction-error" className="text-xs text-destructive font-semibold">{errors.fonction}</p>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Type de besoin */}
+                    <div className="flex flex-col gap-1">
+                        <Label htmlFor="typeBesoin">
+                            Type de besoin principal <span className="text-brand-gold-text" aria-hidden="true">*</span>
+                        </Label>
+                        <Select
+                            id="typeBesoin"
+                            name="typeBesoin"
+                            value={values.typeBesoin}
+                            onChange={handleChange}
+                            className="sm:h-10"
+                            aria-invalid={!!errors.typeBesoin}
+                            aria-describedby={errors.typeBesoin ? "typeBesoin-error" : undefined}
+                        >
+                            {TYPE_BESOIN_OPTIONS.map((option) => (
+                                <option key={option} value={option}>
+                                    {option}
+                                </option>
+                            ))}
+                        </Select>
+                        {errors.typeBesoin && (
+                            <p id="typeBesoin-error" className="text-xs text-destructive font-semibold">{errors.typeBesoin}</p>
+                        )}
+                    </div>
+
+                    {/* Message */}
+                    <div className="flex flex-col gap-1">
+                        <Label htmlFor="message">
+                            Précisions sur votre projet ou besoin <span className="text-brand-gold-text" aria-hidden="true">*</span>
+                        </Label>
+                        <Textarea
+                            id="message"
+                            name="message"
+                            required
+                            value={values.message}
+                            onChange={handleChange}
+                            placeholder="Décrivez succinctement votre projet, vos attentes et vos délais..."
+                            rows={3}
+                            className="min-h-[88px] py-2.5"
+                            aria-invalid={!!errors.message}
+                            aria-describedby={errors.message ? "message-error message-counter" : "message-counter"}
+                        />
+                        <div className="flex items-start justify-between gap-3">
+                            {errors.message ? (
+                                <p id="message-error" className="text-xs text-destructive font-semibold">{errors.message}</p>
+                            ) : (
+                                <span />
+                            )}
+                            <span
+                                id="message-counter"
+                                className={`text-xs tabular-nums shrink-0 ${
+                                    values.message.length > 1000 ? "text-destructive font-semibold" : "text-muted-foreground"
+                                }`}
+                            >
+                                {values.message.length} / 1000
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Submit Button */}
+                    <CardFooter className="px-0 pt-2 pb-0 bg-transparent border-none flex flex-col gap-2.5">
+                        <Button
+                            type="submit"
+                            variant="primary"
+                            size="lg"
+                            disabled={submissionStatus === "loading"}
+                            className="w-full"
+                        >
+                            {submissionStatus === "loading" ? (
+                                <>
+                                    <Loader2 className="size-4 text-brand-gold animate-spin" />
+                                    Envoi en cours...
+                                </>
+                            ) : (
+                                <>
+                                    <Send className="size-4 text-brand-gold" />
+                                    Envoyer ma demande
+                                </>
+                            )}
+                        </Button>
+
+                        <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                            Vos données sont utilisées uniquement pour répondre à votre demande.{" "}
+                            <Link
+                                href="/politique-de-confidentialite"
+                                className="text-brand-blue font-semibold underline underline-offset-2 hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                            >
+                                Politique de confidentialité
+                            </Link>
+                            .
+                        </p>
+                    </CardFooter>
+                </form>
+            </CardContent>
+        </Card>
     );
 }
 

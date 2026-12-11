@@ -58,20 +58,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
         icon: "instagram",
         description: "Découvrez nos activités en images sur Instagram",
     },
-    {
-        id: "youtube",
-        name: "YouTube",
-        href: "https://www.youtube.com/@faniimpactlab",
-        icon: "youtube",
-        description: "Visionnez nos conférences & podcasts sur YouTube",
-    },
-    {
-        id: "tiktok",
-        name: "TikTok",
-        href: "https://www.tiktok.com/@faniimpactlab",
-        icon: "tiktok",
-        description: "Regardez nos vidéos courtes d'impact sur TikTok",
-    },
 ];
 
 

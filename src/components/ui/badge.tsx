@@ -7,10 +7,10 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        light: "bg-brand-blue-soft border-blue-200 text-blue-950 tracking-widest uppercase",
-        dark: "bg-amber-500/15 border-amber-400/30 text-amber-300 tracking-widest uppercase",
-        hero: "bg-blue-900/60 border-blue-700/60 text-amber-300 tracking-wide backdrop-blur-md",
-        success: "bg-emerald-50 border-emerald-200 text-emerald-900",
+        light: "bg-brand-blue-soft border-[#c7dbf4] text-brand-blue tracking-widest uppercase",
+        dark: "bg-brand-gold/15 border-brand-gold/35 text-brand-gold tracking-widest uppercase",
+        hero: "bg-brand-navy-surface/80 border-brand-navy-border text-brand-gold tracking-wide backdrop-blur-md",
+        success: "bg-brand-green-soft border-[#b6ead6] text-brand-green",
       },
     },
     defaultVariants: {

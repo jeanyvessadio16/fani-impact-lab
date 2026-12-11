@@ -1,12 +1,11 @@
 "use client";
 
-import { X, Menu, ArrowRight } from "lucide-react";
+import { X, Menu } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS } from "@/data/navigation";
-import { SocialIcon } from "@/components/ui/SocialIcons";
 import { buttonVariants } from "@/components/ui/button";
 
 const PRIMARY_NAV_LINKS = NAV_LINKS.filter((link) => link.href !== "/contact");
@@ -99,13 +98,13 @@ export default function HeaderNavbar() {
                     >
                         <div className="relative overflow-hidden rounded-lg transition-colors">
                             <Image
-                                src="/logo/logo-fil.png"
+                                src="/logo/Logo-FANI-Impact-Lab.png"
                                 alt="Logo FANI IMPACT LAB"
-                                width={1673}
-                                height={940}
-                                sizes="140px"
+                                width={1536}
+                                height={1024}
+                                sizes="150px"
                                 loading="eager"
-                                className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                                className="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                             />
                         </div>
                     </Link>
@@ -141,8 +140,7 @@ export default function HeaderNavbar() {
                                 className: isContactActive ? "ring-2 ring-brand-gold" : undefined,
                             })}
                         >
-                            <span>Parler de votre projet</span>
-                            <ArrowRight className="size-4 text-brand-gold" />
+                            Parler de votre projet
                         </Link>
                     </div>
 
@@ -187,12 +185,12 @@ export default function HeaderNavbar() {
                                 className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
                             >
                                 <Image
-                                    src="/logo/logo-fil.png"
+                                    src="/logo/Logo-FANI-Impact-Lab.png"
                                     alt="Logo FANI IMPACT LAB"
-                                    width={1673}
-                                    height={940}
-                                    sizes="120px"
-                                    className="h-9 w-auto object-contain"
+                                    width={1536}
+                                    height={1024}
+                                    sizes="130px"
+                                    className="h-10 w-auto object-contain"
                                 />
                             </Link>
                             <button
@@ -239,8 +237,7 @@ export default function HeaderNavbar() {
                                     className: "w-full text-sm",
                                 })}
                             >
-                                <span>Parler de votre projet</span>
-                                <ArrowRight className="size-4 text-brand-gold" />
+                                Parler de votre projet
                             </Link>
                             <a
                                 href="https://wa.me/221786032020"
@@ -253,8 +250,7 @@ export default function HeaderNavbar() {
                                     className: "w-full",
                                 })}
                             >
-                                <SocialIcon name="whatsapp" className="size-4 text-success" />
-                                <span>Écrire sur WhatsApp</span>
+                                Écrire sur WhatsApp
                             </a>
                         </div>
                     </div>

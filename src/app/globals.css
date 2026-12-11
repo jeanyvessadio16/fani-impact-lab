@@ -16,7 +16,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* ── Identité de marque FANI IMPACT LAB ── */
+  /* ── Identité de marque FANI IMPACT LAB (Logo : Bleu Marine · Orange · Vert Émeraude) ── */
   --color-brand-navy: var(--brand-navy);
   --color-brand-navy-surface: var(--brand-navy-surface);
   --color-brand-navy-border: var(--brand-navy-border);
@@ -25,6 +25,9 @@
   --color-brand-gold: var(--brand-gold);
   --color-brand-gold-hover: var(--brand-gold-hover);
   --color-brand-gold-text: var(--brand-gold-text);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-light: var(--brand-green-light);
+  --color-brand-green-soft: var(--brand-green-soft);
 
   /* ── États sémantiques ── */
   --color-success: var(--success);
@@ -36,25 +39,28 @@
 
   /* Surfaces & Texte */
   --background: #ffffff;
-  --surface: #fafaf9;
-  --foreground: #0c0a09;
-  --muted-foreground: #57534e;
-  --border: #e7e5e4;
-  --input: #d6d3d1;
-  --ring: #1e40af;
+  --surface: #f8fafc;
+  --foreground: #091526;
+  --muted-foreground: #526071;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #002860;
 
-  /* Marque : Bleu Marine & Or */
-  --brand-navy: #061224;
-  --brand-navy-surface: #0b1e3d;
-  --brand-navy-border: #172554;
-  --brand-blue: #1e3a8a;
-  --brand-blue-soft: #eff6ff;
-  --brand-gold: #fcbb00;
-  --brand-gold-hover: #ffd236;
-  --brand-gold-text: #b75000;
+  /* Marque : Bleu Marine (#002860) · Orange (#FF8C00/#FFA000) · Vert Émeraude (#009E6E) */
+  --brand-navy: #001a40;
+  --brand-navy-surface: #002a66;
+  --brand-navy-border: #0a3675;
+  --brand-blue: #002860;
+  --brand-blue-soft: #edf4fc;
+  --brand-gold: #ffa000;
+  --brand-gold-hover: #ffb52e;
+  --brand-gold-text: #b85200;
+  --brand-green: #007a55;
+  --brand-green-light: #10c48b;
+  --brand-green-soft: #eaf9f3;
 
   /* États */
-  --success: #065f46;
+  --success: #007a55;
   --destructive: #b91c1c;
 }
 

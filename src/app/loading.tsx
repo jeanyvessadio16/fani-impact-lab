@@ -20,8 +20,9 @@ export default function Loading() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
-            FANI <span className="text-brand-gold-text">IMPACT</span> LAB
+          <h2 className="text-xl sm:text-2xl font-extrabold text-brand-blue tracking-tight">
+            FANI <span className="text-brand-gold-text">IMPACT</span>{" "}
+            <span className="text-brand-green">LAB</span>
           </h2>
           <p className="text-sm text-stone-700 font-medium">
             Préparation du contenu à fort impact en cours.

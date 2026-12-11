@@ -24,7 +24,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#061224",
+  themeColor: "#001A40",
   colorScheme: "light",
 };
 
@@ -80,9 +80,9 @@ export const metadata: Metadata = {
     siteName: "FANI IMPACT LAB",
     images: [
       {
-        url: "/logo/logo-fil.png",
-        width: 1200,
-        height: 630,
+        url: "/logo/Logo-FANI-Impact-Lab.png",
+        width: 1536,
+        height: 1024,
         alt: "Logo FANI IMPACT LAB - Conseil Stratégique & Innovation",
       },
     ],
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
     title: "FANI IMPACT LAB | Conseil Stratégique & Innovation",
     description:
       "Cabinet de conseil stratégique spécialisé dans l'entrepreneuriat, l'innovation et le développement des écosystèmes au Sénégal et en Afrique.",
-    images: ["/logo/logo-fil.png"],
+    images: ["/logo/Logo-FANI-Impact-Lab.png"],
   },
   robots: {
     index: true,
@@ -117,7 +117,7 @@ const jsonLd = {
   "@type": "Organization",
   "name": "FANI IMPACT LAB",
   "url": siteUrl,
-  "logo": `${siteUrl}/logo/logo-fil.png`,
+  "logo": `${siteUrl}/logo/Logo-FANI-Impact-Lab.png`,
   "description":
     "Cabinet de conseil stratégique spécialisé dans l'entrepreneuriat, l'innovation et le développement des écosystèmes au Sénégal et en Afrique.",
   "address": {
